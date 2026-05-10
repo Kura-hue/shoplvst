@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="page-title">LVSTshop — Game Items Shop</title>
+  <meta name="description" content="Buy premium in-game items, accounts, and services.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ── NAV ──────────────────────────────────────────────── -->
+  <nav id="nav">
+    <div class="container">
+      <div class="nav-inner">
+        <div class="nav-logo" id="nav-logo">
+          <!-- Logo rendered by JS from config -->
+        </div>
+        <button class="nav-cart-btn" onclick="Cart.openDrawer()">
+          🛒 Cart
+          <span class="cart-count" id="cart-count" style="display:none">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── HERO ─────────────────────────────────────────────── -->
+  <section id="hero">
+    <div class="hero-glow"></div>
+    <div class="container" style="position:relative;z-index:1">
+      <div class="hero-badge">⚡ Trusted Marketplace</div>
+      <h1 id="hero-title"><!-- filled by JS --></h1>
+      <p class="hero-sub" id="hero-sub"><!-- filled by JS --></p>
+      <div class="hero-stats" id="hero-stats"><!-- filled by JS --></div>
+      <div class="trust-badges" id="hero-trust"><!-- filled by JS --></div>
+    </div>
+  </section>
+
+  <!-- ── CATEGORY TABS ─────────────────────────────────────── -->
+  <div id="category-tabs">
+    <div class="container">
+      <div class="tabs-inner" id="tabs-inner">
+        <!-- Tabs injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SHOP ─────────────────────────────────────────────── -->
+  <section id="shop">
+    <div class="container">
+      <div id="shop-sections">
+        <!-- Category sections injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ────────────────────────────────────────────── -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-logo" id="footer-logo"><!-- filled by JS --></div>
+      <p class="footer-text">Fast delivery · Secure checkout · 24/7 support</p>
+      <p class="footer-disclaimer">
+        This is an independent marketplace. All products are virtual in-game items.
+        We are not affiliated with Roblox Corporation or any game developer.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ── CART DRAWER ───────────────────────────────────────── -->
+  <div id="cart-overlay" onclick="Cart.closeDrawer()"></div>
+  <aside id="cart-drawer">
+    <div class="cart-header">
+      <h3>🛒 Your Cart</h3>
+      <button class="cart-close-btn" onclick="Cart.closeDrawer()">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <div class="cart-empty">
+        <div class="cart-empty-icon">🛒</div>
+        <p>Your cart is empty.</p>
+      </div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span class="cart-total-label">Total</span>
+        <span class="cart-total-amount" id="cart-total-amount">$0.00</span>
+      </div>
+      <button class="checkout-btn" id="checkout-btn" disabled
+              onclick="Payment.openCheckout()">
+        Checkout →
+      </button>
+    </div>
+  </aside>
+
+  <!-- ── MODAL ─────────────────────────────────────────────── -->
+  <div id="modal-overlay" onclick="if(event.target===this)Modal.close()">
+    <div id="modal-content"><!-- injected dynamically --></div>
+  </div>
+
+  <!-- ── TOAST ─────────────────────────────────────────────── -->
+  <div id="toast-container"></div>
+
+  <!-- ── SCRIPTS ───────────────────────────────────────────── -->
+  <script src="config.js"></script>
+  <script src="cart.js"></script>
+  <script src="ui.js"></script>
+  <script src="payment.js"></script>
+  <script>
+    // ── Boot ─────────────────────────────────────────────
+    document.addEventListener('DOMContentLoaded', () => {
+      const cfg = SHOP_CONFIG;
+
+      // Apply site name everywhere
+      document.title = cfg.siteName + ' — Game Items Shop';
+      document.getElementById('page-title').textContent = document.title;
+
+      document.getElementById('nav-logo').innerHTML =
+        `${cfg.siteLogo} <span>${cfg.siteName.slice(0, -5)}</span>${cfg.siteName.slice(-5)}`;
+
+      document.getElementById('hero-title').textContent = cfg.siteName;
+      document.getElementById('hero-sub').textContent   = cfg.siteTagline;
+
+      document.getElementById('footer-logo').innerHTML =
+        `${cfg.siteLogo} <span>${cfg.siteName}</span>`;
+
+      // Render shop
+      renderShop();
+      renderStats();
+
+      // Load persisted cart
+      Cart.load();
+    });
+  </script>
+
+</body>
+</html>
